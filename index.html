@@ -1,5 +1,4 @@
 
-<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -241,7 +240,7 @@
         /* Texto dentro da carta */
         .letter-content {
             font-family: 'Caveat', cursive;
-            font-size: 1.45rem;
+            font-size: 1.4rem;
             line-height: 1.35;
             color: #4a001f;
             opacity: 0;
@@ -271,8 +270,8 @@
         }
 
         .envelope-wrapper.open .letter {
-            transform: translateY(-160px); /* Sobe a carta para fora */
-            height: 380px; /* Cresce para caber o texto perfeitamente */
+            transform: translateY(-240px) rotate(-2deg); /* Sobe mais alto e rotaciona levemente para dar realismo */
+            height: 440px; /* Aumentado para que todo o texto caiba perfeitamente */
             z-index: 5;
             box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5);
         }
@@ -308,7 +307,7 @@
             .letter { width: 290px; height: 190px; }
             .flap { border-left: 160px solid transparent; border-right: 160px solid transparent; border-top: 110px solid #ff2a5f; }
             .pocket { border-left: 160px solid #ff758f; border-right: 160px solid #ff758f; border-bottom: 110px solid #ff85a1; }
-            .envelope-wrapper.open .letter { transform: translateY(-130px); height: 320px; }
+            .envelope-wrapper.open .letter { transform: translateY(-190px) rotate(-1.5deg); height: 360px; }
             .letter-content { font-size: 1.25rem; }
         }
     </style>
@@ -432,5 +431,3 @@
     </script>
 </body>
 </html>
-
-```
