@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Dia dos Namorados! ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Fonte manuscrita elegante para a carta e poética para os títulos -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: radial-gradient(circle, #2d0010 0%, #0c0005 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            overflow-y: auto;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            perspective: 1000px; /* Necessário para o efeito 3D do envelope */
+        }
+
+        /* Efeito de Chuva de Corações no Fundo */
+        .heart-particle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 0;
+            animation: fall linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 30px;
+            text-transform: none;
+            letter-spacing: 1px;
+            text-shadow: 0 0 20px rgba(255, 75, 110, 0.8);
+            animation: fadeIn 2s ease-in-out;
+            z-index: 10;
+        }
+
+        /* Coração Gigante Interativo */
+        .container-coracao {
+            height: 320px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .coracao {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            background-color: #ff2a5f;
+            transform: rotate(-45deg);
+            box-shadow: 0 0 60px rgba(255, 42, 95, 0.8);
+            /* Animação intensa de pulsar (efeito batimento cardíaco) */
+            animation: baterCoracao 1.2s infinite cubic-bezier(0.25, 0.8, 0.25, 1);
+            cursor: pointer;
+            transition: filter 0.3s;
+        }
+
+        .coracao::before,
+        .coracao::after {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background-color: #ff2a5f;
+            border-radius: 50%;
+        }
+
+        .coracao::before {
+            top: -100px;
+            left: 0;
+        }
+
+        .coracao::after {
+            top: 0;
+            left: 100px;
+        }
+
+        /* Batimento cardíaco duplo realista + Brilho intermitente */
+        @keyframes baterCoracao {
+            0% {
+                transform: rotate(-45deg) scale(0.9);
+                filter: drop-shadow(0 0 20px rgba(255, 42, 95, 0.6));
+            }
+            15% {
+                transform: rotate(-45deg) scale(1.1);
+                filter: drop-shadow(0 0 45px rgba(255, 42, 95, 1));
+            }
+            30% {
+                transform: rotate(-45deg) scale(0.95);
+                filter: drop-shadow(0 0 25px rgba(255, 42, 95, 0.7));
+            }
+            45% {
+                transform: rotate(-45deg) scale(1.15);
+                filter: drop-shadow(0 0 50px rgba(255, 42, 95, 1));
+            }
+            100% {
+                transform: rotate(-45deg) scale(0.9);
+                filter: drop-shadow(0 0 20px rgba(255, 42, 95, 0.6));
+            }
+        }
+
+        /* Botão Mágico para revelar a carta */
+        .btn-abrir {
+            margin-top: 40px;
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(45deg, #ff2a5f, #ff758f);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 42, 95, 0.4);
+            transition: all 0.3s ease;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-abrir:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 42, 95, 0.7);
+            background: linear-gradient(45deg, #ff477e, #ff85a1);
+        }
+
+        .btn-abrir:active {
+            transform: translateY(-2px);
+        }
+
+        /* CONTAINER DA CARTA E ENVELOPE (3D) */
+        .envelope-wrapper {
+            position: relative;
+            width: 380px;
+            height: 260px;
+            margin-top: 40px;
+            display: none; /* Aparece após clicar no botão */
+            z-index: 20;
+            opacity: 0;
+            transform: translateY(50px) scale(0.9);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .envelope-wrapper.visible {
+            display: block;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-color: #ff4d6d;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Dobra de cima (Aba) */
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 190px solid transparent;
+            border-right: 190px solid transparent;
+            border-top: 130px solid #ff2a5f;
+            transform-origin: top;
+            transition: transform 0.5s ease-in-out, border-top-color 0.5s;
+            z-index: 3;
+        }
+
+        /* Frente do envelope (Laterais e fundo que cobrem a carta) */
+        .pocket {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            border-left: 190px solid #ff758f;
+            border-right: 190px solid #ff758f;
+            border-bottom: 130px solid #ff85a1;
+            border-radius: 0 0 15px 15px;
+            z-index: 4;
+        }
+
+        /* Carta de papel física dentro do envelope */
+        .letter {
+            position: absolute;
+            bottom: 10px;
+            left: 15px;
+            width: 350px;
+            height: 230px;
+            background: #fff0f3;
+            border-radius: 8px;
+            z-index: 2;
+            padding: 25px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55), height 0.8s ease, z-index 0.3s;
+            color: #333;
+            text-align: left;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        /* Texto dentro da carta */
+        .letter-content {
+            font-family: 'Caveat', cursive;
+            font-size: 1.45rem;
+            line-height: 1.35;
+            color: #4a001f;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            max-height: 100%;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        /* Custom Scrollbar para a cartinha */
+        .letter-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        .letter-content::-webkit-scrollbar-track {
+            background: #fff0f3;
+        }
+        .letter-content::-webkit-scrollbar-thumb {
+            background: #ff85a1;
+            border-radius: 10px;
+        }
+
+        /* ESTADO ABERTO DA CARTA E ENVELOPE */
+        .envelope-wrapper.open .flap {
+            transform: rotateX(180deg);
+            border-top-color: #b7094c; /* Escurece a aba ao abrir simulando sombra */
+            z-index: 1;
+        }
+
+        .envelope-wrapper.open .letter {
+            transform: translateY(-160px); /* Sobe a carta para fora */
+            height: 380px; /* Cresce para caber o texto perfeitamente */
+            z-index: 5;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5);
+        }
+
+        .envelope-wrapper.open .letter-content {
+            opacity: 1;
+            transition-delay: 0.5s; /* Mostra o texto apenas quando estiver saindo */
+        }
+
+        /* Assinatura com coração fofo na carta */
+        .signature {
+            text-align: right;
+            margin-top: 15px;
+            font-size: 1.6rem;
+            color: #ff2a5f;
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Ajustes Mobile */
+        @media (max-width: 480px) {
+            h1 { font-size: 2rem; }
+            .coracao { width: 150px; height: 150px; }
+            .coracao::before, .coracao::after { width: 150px; height: 150px; }
+            .coracao::before { top: -75px; }
+            .coracao::after { left: 75px; }
+            .container-coracao { height: 260px; }
+            .envelope-wrapper { width: 320px; height: 220px; }
+            .letter { width: 290px; height: 190px; }
+            .flap { border-left: 160px solid transparent; border-right: 160px solid transparent; border-top: 110px solid #ff2a5f; }
+            .pocket { border-left: 160px solid #ff758f; border-right: 160px solid #ff758f; border-bottom: 110px solid #ff85a1; }
+            .envelope-wrapper.open .letter { transform: translateY(-130px); height: 320px; }
+            .letter-content { font-size: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Feliz Dia dos Namorados!</h1>
+    
+    <!-- Coração Gigante que Pulsa -->
+    <div class="container-coracao">
+        <div class="coracao" id="mainHeart" title="Clique no coração para ver o amor acontecer!"></div>
+    </div>
+
+    <!-- Botão de Ação -->
+    <button class="btn-abrir" id="btnReveal">
+        Abrir Minha Carta ❤️
+    </button>
+
+    <!-- Estrutura Interativa 3D da Carta -->
+    <div class="envelope-wrapper" id="envelopeWrapper">
+        <div class="envelope">
+            <div class="flap"></div>
+            <div class="letter">
+                <div class="letter-content">
+                    <p>
+                        Feliz dia dos namorados meu amor, eu te amo muito muito cada dia mais e mais você é a melhor namorada do mundo. Amo vc cada dia mais e mais por mais dias dos namorados...
+                    </p>
+                    <p style="margin-top: 10px;">
+                        Sei que eu irei trabalhar né e não vou poder fazer nada, mas meu amor por vc é eterno! Meu presente um dia chega kkkkk.
+                    </p>
+                    <span class="signature">Te amo! ❤️</span>
+                </div>
+                <div class="pocket"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Criação de corações caindo em segundo plano
+        function createHeartParticles() {
+            const heartTypes = ['❤️', '💖', '💝', '💕', '✨'];
+            const container = document.body;
+            
+            for (let i = 0; i < 25; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart-particle');
+                    heart.innerText = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+                    
+                    // Posições e durações dinâmicas e aleatórias
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    heart.style.animationDuration = (Math.random() * 5 + 4) + 's';
+                    heart.style.animationDelay = (Math.random() * 3) + 's';
+                    
+                    container.appendChild(heart);
+                    
+                    // Remove o coração e cria outro para manter um fluxo constante infinito
+                    heart.addEventListener('animationend', () => {
+                        heart.remove();
+                        spawnSingleHeart();
+                    });
+                }, i * 250);
+            }
+        }
+
+        function spawnSingleHeart() {
+            const heartTypes = ['❤️', '💖', '💝', '💕', '✨'];
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            heart.innerText = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heart.style.animationDuration = (Math.random() * 5 + 4) + 's';
+            
+            document.body.appendChild(heart);
+            heart.addEventListener('animationend', () => {
+                heart.remove();
+                spawnSingleHeart();
+            });
+        }
+
+        // Lógica de abertura da Carta
+        const btnReveal = document.getElementById('btnReveal');
+        const envelopeWrapper = document.getElementById('envelopeWrapper');
+        const mainHeart = document.getElementById('mainHeart');
+
+        function openTheLetter() {
+            // Mostra o envelope na tela
+            envelopeWrapper.classList.add('visible');
+            
+            // Suaviza o sumiço do botão
+            btnReveal.style.opacity = '0';
+            setTimeout(() => {
+                btnReveal.style.display = 'none';
+            }, 400);
+
+            // Abre o envelope automaticamente após 600ms
+            setTimeout(() => {
+                envelopeWrapper.classList.add('open');
+                // Adiciona um pequeno efeito no scroll até a carta
+                envelopeWrapper.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 800);
+        }
+
+        btnReveal.addEventListener('click', openTheLetter);
+        
+        // Clicar no coração gigante também engaja e faz o botão piscar ou abrir
+        mainHeart.addEventListener('click', () => {
+            mainHeart.style.animationPlayState = 'paused';
+            // Dá um pulo extra ao clicar
+            mainHeart.style.transform = 'rotate(-45deg) scale(1.3)';
+            setTimeout(() => {
+                mainHeart.style.animationPlayState = 'running';
+                openTheLetter();
+            }, 300);
+        });
+
+        // Inicia o efeito de corações flutuantes no fundo ao carregar
+        window.onload = createHeartParticles;
+    </script>
+</body>
+</html>
+
+```
